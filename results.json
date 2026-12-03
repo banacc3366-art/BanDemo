@@ -1,0 +1,237 @@
+{
+ "tc01": {
+  "sent": 10000,
+  "stored": 10000,
+  "files": 1,
+  "delivery_latency_s": 60.0,
+  "passed": true
+ },
+ "tc02": {
+  "batch": 100000,
+  "valid_curated": 99300,
+  "duplicates_removed": 500,
+  "quarantined": 200,
+  "passed": true
+ },
+ "etl": {
+  "raw": 2517500,
+  "invalid": 5000,
+  "duplicates": 12500,
+  "curated": 2500000
+ },
+ "tc03": {
+  "versions": [
+   [
+    25,
+    180000.0,
+    "2024-01-01",
+    "2025-06-30",
+    false
+   ],
+   [
+    12002,
+    210000.0,
+    "2025-07-01",
+    "9999-12-31",
+    true
+   ]
+  ],
+  "by_quarter": [
+   [
+    "Q1",
+    180000.0,
+    614,
+    46055000.0
+   ],
+   [
+    "Q2",
+    180000.0,
+    626,
+    45323000.0
+   ],
+   [
+    "Q3",
+    210000.0,
+    645,
+    27711000.0
+   ],
+   [
+    "Q4",
+    210000.0,
+    996,
+    40573000.0
+   ]
+  ],
+  "passed": true
+ },
+ "tc04": {
+  "steps": [
+   {
+    "step": "1. Glue Crawler (quét lược đồ -> Data Catalog)",
+    "seconds": 1.6,
+    "ok": true
+   },
+   {
+    "step": "2. Glue ETL (DQ Gate + dedup + Parquet)",
+    "seconds": 10.29,
+    "ok": true
+   },
+   {
+    "step": "3. Redshift COPY + nạp Star Schema",
+    "seconds": 6.86,
+    "ok": true
+   },
+   {
+    "step": "4. QuickSight SPICE Refresh (cube)",
+    "seconds": 1.4,
+    "ok": true
+   }
+  ],
+  "total_seconds": 20.1,
+  "passed": true
+ },
+ "tc05": {
+  "users": 50,
+  "interactions": 500,
+  "mean_s": 0.0172,
+  "p95_s": 0.0576,
+  "rls_violations": 0,
+  "passed": true
+ },
+ "counts": {
+  "fact_retail_sales": 2500000,
+  "dim_product": 12500,
+  "dim_customer": 185000,
+  "dim_store": 52,
+  "dim_promotion": 240,
+  "dim_channel": 12,
+  "dim_date": 4018
+ },
+ "orders": 685000,
+ "orphans": 0,
+ "by_region": [
+  [
+   "Miền Nam",
+   340.7,
+   45.3
+  ],
+  [
+   "Miền Bắc",
+   276.0,
+   36.7
+  ],
+  [
+   "Miền Trung",
+   134.7,
+   17.9
+  ]
+ ],
+ "by_month": [
+  [
+   1,
+   60.0,
+   25.5
+  ],
+  [
+   2,
+   44.4,
+   25.5
+  ],
+  [
+   3,
+   52.0,
+   25.6
+  ],
+  [
+   4,
+   54.0,
+   25.6
+  ],
+  [
+   5,
+   57.0,
+   25.6
+  ],
+  [
+   6,
+   54.0,
+   25.5
+  ],
+  [
+   7,
+   58.0,
+   25.5
+  ],
+  [
+   8,
+   60.0,
+   25.5
+  ],
+  [
+   9,
+   56.0,
+   25.5
+  ],
+  [
+   10,
+   76.8,
+   27.2
+  ],
+  [
+   11,
+   85.1,
+   25.4
+  ],
+  [
+   12,
+   94.1,
+   25.5
+  ]
+ ],
+ "total": [
+  751.4,
+  25.7
+ ],
+ "sizes_mb": {
+  "raw_json": 698.0,
+  "parquet": 99.6,
+  "duckdb": 181.3
+ },
+ "benchmark": [
+  {
+   "query": "Q1: Tổng hợp doanh thu vùng",
+   "rds_sqlite": 4.885007259999914,
+   "dw_duckdb": 0.23871250820002388,
+   "spice": 0.002477171400005318,
+   "speedup": 20.46397692703488
+  },
+  {
+   "query": "Q2: Top 20 SKU lợi nhuận/quý",
+   "rds_sqlite": 6.037047182666659,
+   "dw_duckdb": 0.08515598259996296,
+   "spice": 0.0006133670000053826,
+   "speedup": 70.89398769581322
+  },
+  {
+   "query": "Q3: Giữ chân khách (Cohort)",
+   "rds_sqlite": 2.344703810999969,
+   "dw_duckdb": 0.1761433212001066,
+   "spice": 0.0029703000000154134,
+   "speedup": 13.311340986561062
+  },
+  {
+   "query": "Q4: Biên LN ngành hàng (2 cấp)",
+   "rds_sqlite": 6.494842892333357,
+   "dw_duckdb": 0.1043670686000496,
+   "spice": 0.0024185700000089127,
+   "speedup": 62.23076856956266
+  },
+  {
+   "query": "Q5: Hiệu quả khuyến mãi / ngày lễ",
+   "rds_sqlite": 3.44854556499998,
+   "dw_duckdb": 0.0684274983999785,
+   "spice": 0.0017569428000115295,
+   "speedup": 50.397072019822126
+  }
+ ]
+}
