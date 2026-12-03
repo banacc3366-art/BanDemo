@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.streamlit/secrets.toml
+
+# Generated pipeline output: keep large files out of GitHub
+vietretail_demo_out/
+demo_out/
+s3/
+catalog/
+*.duckdb
+*.sqlite
+*.db
+*.parquet
+*.json.gz
+
+# Keep the small application result file
+!results.json
